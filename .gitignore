@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.py[cod]
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+frontend/.env
+backend/.env
+
+# Temporary & test artifacts
+*.log
+.DS_Store
+Thumbs.db
+backend/tmp/
+tests/samples/
