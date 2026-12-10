@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Zap, Layers, Lock, ArrowRight, FileText, Image, Type, Calculator, Code2, Search, Video, Music } from 'lucide-react';
+import { ShieldCheck, Zap, Layers, Lock, ArrowRight, FileText, Image, Type, Calculator, Code2, Search, Video, Music, Shield, Palette, QrCode, ArrowLeftRight, Database, Share2, Briefcase, HeartPulse, Clock, Sigma, Globe, Sparkles, GraduationCap } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { TOOLS, TOOL_BY_SLUG, getToolsByCategory } from '../data/toolsRegistry';
 import { useSEO } from '../hooks/useSEO';
@@ -8,7 +8,7 @@ import SearchBar from '../components/common/SearchBar';
 import ToolCard from '../components/common/ToolCard';
 import AdSlot from '../components/common/AdSlot';
 
-const ICONS = { FileText, Image, Type, Calculator, Code2, Search, Video, Music };
+const ICONS = { FileText, Image, Type, Calculator, Code2, Search, Video, Music, Shield, Palette, QrCode, ArrowLeftRight, Database, Share2, Briefcase, HeartPulse, Clock, Sigma, Globe, Sparkles, GraduationCap };
 
 const HOME_FAQS = [
   { q: 'Are all 200+ tools on Toolify really free?', a: 'Yes. Every browser-based tool across all 8 categories is free to use with no account required.' },
@@ -19,7 +19,7 @@ const HOME_FAQS = [
 
 export default function HomePage({ favorites, recent, onToggleFavorite }) {
   useSEO({
-    title: 'Toolify — 200+ Free Online Tools for PDF, Image, Video, Audio, Text, SEO & Developers',
+    title: 'Toolify — 330+ Free Online Tools for PDF, Image, Video, Audio, Text, SEO & Developers',
     description: 'Access 200 genuinely functional online tools across 8 categories with fast, privacy-first browser processing.',
     canonicalPath: '/',
     jsonLd: {
@@ -41,7 +41,7 @@ export default function HomePage({ favorites, recent, onToggleFavorite }) {
       {/* Hero */}
       <section className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center shadow-sm sm:px-12 sm:py-16 dark:border-slate-800 dark:bg-slate-900">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3.5 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
-          200 Working Tools · 8 Categories · Privacy-First Browser Processing
+          330 Working Tools · 21 Categories · Privacy-First Browser Processing
         </span>
         <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
           Every online utility you need, built to run right in your browser.
@@ -53,7 +53,7 @@ export default function HomePage({ favorites, recent, onToggleFavorite }) {
           <SearchBar large />
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <Link to="/tools" className="btn-primary">Browse All 200 Tools <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/tools" className="btn-primary">Browse All 330 Tools <ArrowRight className="h-4 w-4" /></Link>
           <Link to="/tool/ai-video-clip-generator" className="btn-secondary">Try Shorts Video Clipper</Link>
         </div>
       </section>
@@ -76,9 +76,9 @@ export default function HomePage({ favorites, recent, onToggleFavorite }) {
         <div className="mb-6 flex items-center justify-between">
           <div>
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Browse by Category</h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">8 focused toolkits with 25 working tools in every category.</p>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">21 focused categories packed with 330 working browser tools.</p>
           </div>
-          <Link to="/tools" className="text-sm font-semibold text-brand-600 hover:underline">All 200 tools &rarr;</Link>
+          <Link to="/tools" className="text-sm font-semibold text-brand-600 hover:underline">All 330 tools &rarr;</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((c) => {
@@ -133,7 +133,7 @@ export default function HomePage({ favorites, recent, onToggleFavorite }) {
           {[
             [ShieldCheck, 'Privacy-First Local Engine', 'Files stay on your device using WebAssembly, Canvas, and Web Audio—never uploaded silently.'],
             [Zap, 'Fast & Lazy-Loaded', 'Heavy engines like FFmpeg.wasm and OCR load only when you open a tool that needs them.'],
-            [Layers, '200 Real Utilities', 'Zero placeholder buttons or simulated results—every tool executes real processing logic.'],
+            [Layers, '330 Real Utilities', 'Zero placeholder buttons or simulated results—every tool executes real processing logic.'],
             [Lock, 'Transparent Limitations', 'Clear file-size limits, codec diagnostics, and honest CORS explanations whenever applicable.'],
           ].map(([Icon, title, desc]) => (
             <div key={title}>

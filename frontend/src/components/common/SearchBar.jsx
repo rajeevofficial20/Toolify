@@ -4,7 +4,7 @@ import { Search, X } from 'lucide-react';
 import { searchTools } from '../../data/toolsRegistry';
 import { CATEGORY_BY_ID } from '../../data/categories';
 
-export default function SearchBar({ placeholder = 'Search 200+ tools (e.g. PDF Merger, MP4 to MP3, JSON)...', large = false }) {
+export default function SearchBar({ placeholder = 'Search 330+ tools across 21 categories (e.g. PDF Merger, MP4 to MP3, JSON)...', large = false }) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();

@@ -8,6 +8,7 @@ const DevToolUI = lazy(() => import('./DevToolUI'));
 const SeoToolUI = lazy(() => import('./SeoToolUI'));
 const VideoToolUI = lazy(() => import('./VideoToolUI'));
 const AudioToolUI = lazy(() => import('./AudioToolUI'));
+const ExtendedToolUI = lazy(() => import('./ExtendedToolUI'));
 
 const UI_BY_CATEGORY = {
   pdf: PdfToolUI,
@@ -18,6 +19,19 @@ const UI_BY_CATEGORY = {
   seo: SeoToolUI,
   video: VideoToolUI,
   audio: AudioToolUI,
+  security: ExtendedToolUI,
+  design: ExtendedToolUI,
+  qrcode: ExtendedToolUI,
+  units: ExtendedToolUI,
+  data: ExtendedToolUI,
+  social: ExtendedToolUI,
+  finance: ExtendedToolUI,
+  health: ExtendedToolUI,
+  productivity: ExtendedToolUI,
+  math: ExtendedToolUI,
+  network: ExtendedToolUI,
+  ai: ExtendedToolUI,
+  student: ExtendedToolUI,
 };
 
 export default function ToolWorkspace({ tool }) {

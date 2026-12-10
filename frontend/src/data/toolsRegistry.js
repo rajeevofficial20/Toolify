@@ -1,4 +1,6 @@
-export const TOOLS = [
+import { EXTRA_TOOLS } from './extraToolsRegistry.js';
+
+const CORE_TOOLS = [
   {
     "id": "pdf-merger",
     "slug": "pdf-merger",
@@ -6000,6 +6002,8 @@ export const TOOLS = [
     ]
   }
 ];
+
+export const TOOLS = [...CORE_TOOLS, ...EXTRA_TOOLS];
 
 export const TOOL_BY_SLUG = Object.fromEntries(TOOLS.map((t) => [t.slug, t]));
 

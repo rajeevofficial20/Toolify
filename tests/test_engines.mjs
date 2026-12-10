@@ -8,6 +8,7 @@ import * as text from '../frontend/src/services/textEngine.js';
 import * as calc from '../frontend/src/services/calculatorEngine.js';
 import * as dev from '../frontend/src/services/devEngine.js';
 import * as seo from '../frontend/src/services/seoEngine.js';
+import * as ext from '../frontend/src/services/extendedEngine.js';
 
 let passed = 0;
 const test = async (name, fn) => {
@@ -15,21 +16,26 @@ const test = async (name, fn) => {
   passed++;
 };
 
-await test('Registry: 8 categories and exactly 200 unique tools (25 per category)', () => {
-  assert.equal(CATEGORIES.length, 8);
-  assert.equal(TOOLS.length, 200);
-  assert.equal(Object.keys(TOOL_BY_SLUG).length, 200);
+const CORE_CATEGORIES = new Set(['pdf', 'image', 'text', 'calculators', 'developer', 'seo', 'video', 'audio']);
+
+await test('Registry: 21 categories and exactly 330 unique tools (25 per core, 10 per extended)', () => {
+  assert.equal(CATEGORIES.length, 21);
+  assert.equal(TOOLS.length, 330);
+  assert.equal(Object.keys(TOOL_BY_SLUG).length, 330);
   for (const c of CATEGORIES) {
-    assert.equal(getToolsByCategory(c.id).length, 25, `Category ${c.id} should have 25 tools`);
+    const expected = CORE_CATEGORIES.has(c.id) ? 25 : 10;
+    assert.equal(getToolsByCategory(c.id).length, expected, `Category ${c.id} should have ${expected} tools`);
   }
   assert.ok(searchTools('PDF Merger').some((t) => t.slug === 'pdf-merger'));
+  assert.ok(searchTools('AES').some((t) => t.category === 'security'));
+  assert.ok(searchTools('QR').some((t) => t.category === 'qrcode'));
 });
 
-await test('Sitemap: contains all 200 tool URLs', () => {
+await test('Sitemap: contains all 358 URLs (7 static + 21 categories + 330 tools)', () => {
   const xml = fs.readFileSync('frontend/public/sitemap.xml', 'utf-8');
   const res = seo.validateXmlSitemap(xml);
   assert.equal(res.valid, true);
-  assert.equal(res.urlCount, 215);
+  assert.equal(res.urlCount, 358);
 });
 
 await test('Text Engine: all 25 text functions work accurately', () => {
@@ -129,6 +135,85 @@ await test('SEO Engine: all local SEO generators & analyzers work accurately', (
   assert.ok(seo.generateTwitterCard({ title: 'TW' }).includes('twitter:title'));
   assert.ok(seo.generateSchemaMarkup('FAQPage', { faqs: [{ q: 'Q', a: 'A' }] }).includes('FAQPage'));
   assert.ok(seo.analyzeSeoContent('Simple clear sentences are easy to read.', 'clear').wordCount === 7);
+});
+
+await test('Extended Engine (Categories 9-21): all 13 new category engines work accurately', async () => {
+  // 9. Security & Privacy
+  assert.equal(ext.analyzePasswordStrength('Str0ng!Pass#2026').rating, 'Very Strong');
+  const enc = await ext.aesEncryptText('Toolify Secret', 'my-passphrase');
+  assert.equal(await ext.aesDecryptText(enc, 'my-passphrase'), 'Toolify Secret');
+  assert.equal((await ext.generateHmacSha256('hello', 'key')).length, 64);
+  assert.equal((await ext.derivePbkdf2Hex('pass', 'salt', 1000)).length, 64);
+  const totp = await ext.generateTotpCode('JBSWY3DPEHPK3PXP');
+  assert.equal(totp.code.length, 6);
+  assert.equal(ext.generateSecurePin(6, 3).split('\n').length, 3);
+  assert.equal(ext.generatePassphrase(4, '-').split('-').length, 4);
+  assert.equal(ext.redactPiiText('Email test@example.com phone 987-654-3210').itemsMasked, 2);
+
+  // 10. Color & Design
+  assert.ok(ext.generateColorPalette('#2563eb', 'triadic').length >= 3);
+  assert.equal(Object.keys(ext.generateTailwindShades('#2563eb')).length, 11);
+  assert.equal(ext.checkWcagContrast('#000000', '#ffffff').ratio, '21:1');
+  assert.ok(ext.calcCssClamp({ minPx: 16, maxPx: 36, minVw: 375, maxVw: 1280 }).startsWith('clamp('));
+
+  // 11. QR & Barcode
+  assert.ok(ext.buildQrPayload('qrWifi', { ssid: 'Office', password: '12345678', encryption: 'WPA' }).startsWith('WIFI:'));
+  assert.equal(ext.computeEan13CheckDigit('400638133393').code, '4006381333931');
+  assert.ok(ext.renderCode39Svg('TOOLIFY').includes('<svg'));
+
+  // 12. Units & Converters
+  assert.equal(ext.convertExtraUnit('unitData', 1, 'GB', 'MB'), 1024);
+  assert.equal(ext.convertNumberBase('255', 10).hex, 'FF');
+  assert.equal(ext.convertRoman('2026').roman, 'MMXXVI');
+  assert.equal(ext.convertRoman('MMXXVI').integer, 2026);
+  assert.ok(ext.convertTimezone('2026-01-01T12:00:00Z', 'Asia/Kolkata').formatted.length > 0);
+
+  // 13. Data & File Converters
+  const jsonFromCsv = ext.csvToJson('name,age\nAlice,30\nBob,25');
+  assert.equal(JSON.parse(jsonFromCsv).length, 2);
+  assert.ok(ext.jsonToCsv(jsonFromCsv).includes('Alice'));
+  const yaml = ext.jsonToYaml('{"app":"Toolify","count":330}');
+  assert.ok(yaml.includes('Toolify'));
+  assert.equal(JSON.parse(ext.yamlToJson(yaml)).app, 'Toolify');
+  assert.ok(ext.jsonToXml('{"a":1}', 'root').includes('<root>'));
+  assert.ok(ext.csvToMarkdownTable('a,b\n1,2').includes('| a | b |'));
+  assert.ok(ext.jsonToTypeScript('{"id":1,"name":"Toolify"}', 'Tool').includes('interface Tool'));
+
+  // 14. Social Media
+  assert.equal(ext.extractYoutubeThumbnails('https://www.youtube.com/watch?v=dQw4w9WgXcQ').videoId, 'dQw4w9WgXcQ');
+  assert.ok(Object.keys(ext.styleBioFonts('Toolify')).length >= 3);
+  assert.ok(ext.splitTwitterThread('Word '.repeat(120), 270).length >= 2);
+  assert.ok(ext.buildUtmUrl({ baseUrl: 'https://toolify-six-alpha.vercel.app', source: 'yt', medium: 'video', campaign: 'launch' }).includes('utm_source=yt'));
+
+  // 15. Finance & Business
+  assert.equal(ext.calcCagrRoi({ initial: 10000, finalVal: 20000, years: 5 }).totalROI, '100.00%');
+  assert.ok(ext.calcSalaryInHand({ annualCtc: 1200000, pfPct: 12, taxPct: 10 }).estimatedMonthlyInHand > 0);
+  assert.equal(ext.calcBreakEven({ fixedCosts: 30000, pricePerUnit: 500, variableCost: 200 }).breakEvenUnits, 100);
+
+  // 16. Health & Fitness
+  assert.ok(ext.calcMacros({ calories: 2000, goal: 'balanced' }).proteinGrams > 0);
+  assert.ok(parseFloat(ext.calcBodyFatNavy({ gender: 'male', waistCm: 85, neckCm: 38, heightCm: 175 }).bodyFatPct) > 5);
+
+  // 17. Productivity
+  assert.equal(ext.explainCron('0 9 * * 1-5').expression, '0 9 * * 1-5');
+  assert.equal(ext.countWorkingDays('2026-01-05', '2026-01-09').workingDays, 5);
+
+  // 18. Math & Statistics
+  assert.equal(ext.calcStatistics('10, 20, 30').mean, 20);
+  assert.equal(ext.primeFactorize(60).factors, '2 × 2 × 3 × 5');
+  assert.ok(ext.solveQuadratic(1, -5, 6).roots.includes('3.0000'));
+  assert.equal(ext.calcLinearRegression('1,2\n2,4\n3,6').slope, 2);
+
+  // 19. Network & Web
+  assert.equal(ext.calcIpv4Subnet('192.168.1.0/24').usableHosts, 254);
+
+  // 20. AI & Prompt Utilities
+  assert.ok(ext.estimateLlmTokens('Hello world from Toolify AI utilities').estimatedTokens > 0);
+  assert.ok(ext.chunkTextForRag('A '.repeat(400), 200, 20).length >= 2);
+
+  // 21. Student & Writing
+  assert.equal(ext.calcAttendance({ attended: 45, total: 60, targetPct: 75 }).currentAttendance, '75.00%');
+  assert.ok(ext.PERIODIC_ELEMENTS.length >= 10);
 });
 
 console.log(`ALL_NODE_TESTS_PASSED (${passed} suites verified)`);

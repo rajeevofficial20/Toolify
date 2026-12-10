@@ -16,7 +16,7 @@ export default function Footer() {
               <span className="text-lg font-extrabold text-slate-900 dark:text-white">Toolify</span>
             </Link>
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-              200+ fast, privacy-first online tools for PDF, Image, Text, Calculators, Developer, SEO, Video, and Audio workflows.
+              330+ fast, privacy-first online tools for PDF, Image, Text, Calculators, Developer, SEO, Video, and Audio workflows.
             </p>
           </div>
 
@@ -32,7 +32,7 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-slate-900 dark:text-white">More Categories</h4>
             <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              {CATEGORIES.slice(4).map((c) => (
+              {CATEGORIES.slice(4, 10).map((c) => (
                 <li key={c.id}><Link to={`/category/${c.slug}`} className="hover:text-brand-600">{c.name}</Link></li>
               ))}
             </ul>
@@ -41,7 +41,7 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-slate-900 dark:text-white">Company &amp; Legal</h4>
             <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><Link to="/tools" className="hover:text-brand-600">All 200 Tools</Link></li>
+              <li><Link to="/tools" className="hover:text-brand-600">All 330 Tools</Link></li>
               <li><Link to="/about" className="hover:text-brand-600">About Us</Link></li>
               <li><Link to="/contact" className="hover:text-brand-600">Contact Us</Link></li>
               <li><Link to="/privacy-policy" className="hover:text-brand-600">Privacy Policy</Link></li>
